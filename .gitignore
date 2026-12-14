@@ -1,0 +1,17 @@
+# Evite publicar dados sensíveis por engano
+*.env
+*.key
+*.pem
+credenciais*.txt
+resultados-reais*.txt
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
