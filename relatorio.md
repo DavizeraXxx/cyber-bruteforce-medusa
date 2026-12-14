@@ -6,7 +6,7 @@
 ## 1. Identificação
 
 - **Autor:** Davi — Why`</>` (github.com/DavizeraXxx)
-- **Data dos testes:** [dd/mm/aaaa]
+- **Data dos testes:** [13/12/2026]
 - **Curso:** Bootcamp Cyber Security — DIO
 - **Escopo:** laboratório pessoal, isolado (rede host-only), VMs próprias.
 
