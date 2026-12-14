@@ -1,0 +1,35 @@
+# fail2ban-jail.local
+# ------------------------------------------------------------------
+# Mitigação contra força bruta: bane IPs após várias falhas de login.
+# Copie para /etc/fail2ban/jail.local e reinicie: systemctl restart fail2ban
+# ------------------------------------------------------------------
+
+[DEFAULT]
+# Tempo de banimento (10 minutos). Use -1 para banimento permanente.
+bantime  = 600
+# Janela de observação das falhas (10 minutos).
+findtime = 600
+# Nº de falhas dentro de findtime para banir.
+maxretry = 4
+# Ação: apenas bloquear (sem e-mail).
+banaction = iptables-multiport
+# Nunca banir a própria rede do laboratório/administração.
+ignoreip = 127.0.0.1/8 192.168.56.0/24
+
+[sshd]
+enabled  = true
+port     = ssh
+logpath  = %(sshd_log)s
+
+[vsftpd]
+enabled  = true
+port     = ftp
+logpath  = /var/log/vsftpd.log
+
+# Exemplo de jail para formulário web (requer filtro customizado em
+# /etc/fail2ban/filter.d/ que reconheça a string de falha de login).
+[apache-auth]
+enabled  = true
+port     = http,https
+logpath  = /var/log/apache2/*access.log
+maxretry = 5

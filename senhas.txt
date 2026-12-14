@@ -1,0 +1,8 @@
+msfadmin
+password
+123456
+admin
+root
+12345678
+senha123
+qwerty
